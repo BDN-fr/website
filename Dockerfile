@@ -1,4 +1,4 @@
-FROM node:25-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY package*.json .
 COPY pnpm-lock.yaml .
@@ -9,7 +9,7 @@ COPY . .
 RUN pnpm run build
 RUN pnpm prune --production
 
-FROM node:25-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 COPY --from=builder /app/build build/
 COPY --from=builder /app/package.json .
